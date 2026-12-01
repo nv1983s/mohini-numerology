@@ -1,0 +1,7 @@
+---
+import Base from './Base.astro';
+const { frontmatter: f } = Astro.props;
+---
+<Base title={`${f.title} | Mohini Ahuja Numerology`} description={f.description}>
+  <article class="post"><h1>{f.title}</h1><p><small>{f.date}</small></p><slot /></article>
+</Base>

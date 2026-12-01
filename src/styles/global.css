@@ -1,0 +1,38 @@
+:root{--ink:#1E1A3C;--night:#1B1640;--gold:#E8A317;--lotus:#B83E6B;--mist:#F5F2FA;--line:#D9D3EA}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.7 'Hind',system-ui,sans-serif;color:var(--ink);background:var(--mist)}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15;margin:0 0 .5em;font-weight:600}
+h1{font-size:clamp(2.2rem,5vw,3.5rem)}h2{font-size:clamp(1.6rem,3vw,2.2rem)}h3{font-size:1.2rem}
+a{color:var(--lotus)}p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0}
+.dark{background:var(--night);color:#E6E1F7}.dark h1,.dark h2{color:#fff}.dark a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header.top{background:var(--night);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;padding-bottom:1rem;flex-wrap:wrap}
+header.top a{color:#fff;text-decoration:none}
+.logo{font-family:Fraunces,serif;font-size:1.25rem}
+nav a{margin-left:1.2rem;font-size:.95rem}
+.btn{display:inline-block;background:var(--gold);color:var(--night)!important;font-weight:600;padding:.8rem 1.5rem;border:0;border-radius:4px;text-decoration:none;cursor:pointer;font:inherit;font-weight:600}
+.btn.alt{background:transparent;border:2px solid var(--gold);color:var(--gold)!important}
+.hero{padding-top:4rem;padding-bottom:5rem}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.calc{background:#fff;color:var(--ink);padding:1.75rem;border-radius:10px 10px 10px 40px}
+.calc label{display:block;font-weight:600;margin-bottom:.4rem}
+.calc input,.field input,.field select,.field textarea{width:100%;padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:4px;font:inherit;background:#fff;color:var(--ink)}
+.num{font-family:Fraunces,serif;font-size:5.5rem;line-height:1;color:var(--lotus);margin:.8rem 0 .2rem;min-height:1em}
+.services{display:grid;gap:0;margin:2rem 0 0}
+.services div{display:grid;grid-template-columns:1fr 1.6fr;gap:2rem;padding:1.4rem 0;border-top:1px solid var(--line)}
+.services dt{font-family:Fraunces,serif;font-size:1.3rem;font-weight:600}.services dd{margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-left:3px solid var(--gold);padding-left:1.1rem}
+.steps li::before{content:"Step " counter(s);display:block;font-weight:600;color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+details{border-top:1px solid var(--line);padding:1rem 0}summary{cursor:pointer;font-weight:600}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:760px}
+.field.full{grid-column:1/-1}.field label{display:block;font-weight:600;margin-bottom:.3rem}
+#status{grid-column:1/-1;font-weight:600;min-height:1.5em}
+footer{background:var(--night);color:#BDB6DE;padding:2.5rem 0;font-size:.9rem}footer a{color:var(--gold)}
+.post{max-width:68ch;padding:4rem 1.25rem}
+@media(max-width:800px){.hero .wrap,.two,.steps,.services div,.form{grid-template-columns:1fr}.hero{padding-top:2.5rem}nav a{margin:0 .8rem 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

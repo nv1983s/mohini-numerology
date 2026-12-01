@@ -1,11 +1,105 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Base from '../layouts/Base.astro';
+import { site, url } from '../config';
+const faqs = [
+  ['What is numerology and how does a consultation work?', 'Numerology studies the meaning of numbers in your date of birth and name. In a consultation we review these numbers together with your current questions, then agree practical next steps.'],
+  ['Do I need to visit in person?', `You can meet in ${site.city} or book a video or phone session from anywhere in India or abroad.`],
+  ['What details do I need to share?', 'Your full name as used today, any earlier spellings, your date of birth, and the questions you want answered. Birth time and place are helpful but optional.'],
+  ['Can numerology predict my future?', 'Numerology is a tool for self-understanding and planning. It does not guarantee outcomes and should not replace medical, legal or financial advice.'],
+  ['How do I book and pay?', 'Fill in the booking form below. You will receive a confirmation with the session time, duration and fee.'],
+];
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const ml = site.mailerlite;
 ---
+<Base title="Numerologist in New Delhi | Mohini Ahuja Numerology Consultation" schema={faqSchema}>
+  <section class="dark hero"><div class="wrap">
+    <div>
+      <h1>Numerology guidance for the decisions in front of you</h1>
+      <p>Mohini Ahuja offers one-to-one numerology consultations in {site.city} and online: life path readings, name correction, business and mobile number review, and auspicious dates.</p>
+      <a class="btn" href="#book">Book a consultation</a> <a class="btn alt" href="#services">See services</a>
+    </div>
+    <div class="calc" aria-live="polite">
+      <h2>Find your life path number</h2>
+      <label for="dob">Date of birth</label><input id="dob" type="date" />
+      <div class="num" id="n">?</div><p id="m">Pick your birth date to see your number.</p>
+    </div>
+  </div></section>
 
-<Layout>
-	<Welcome />
-</Layout>
+  <section id="services"><div class="wrap">
+    <h2>Numerology services in New Delhi</h2>
+    <dl class="services">
+      <div><dt>Life path and birth chart reading</dt><dd>Your date of birth and Lo Shu grid read together: strengths, repeating patterns, and the years ahead.</dd></div>
+      <div><dt>Name numerology and correction</dt><dd>Check how your name's number fits your birth number, and get simple spelling adjustments if they are advised.</dd></div>
+      <div><dt>Business name and brand numerology</dt><dd>Review a shop, company or brand name before you register or print it.</dd></div>
+      <div><dt>Mobile and vehicle number review</dt><dd>See how the digits you use every day relate to your numbers, and what to choose next time.</dd></div>
+      <div><dt>Auspicious date selection</dt><dd>Dates for weddings, griha pravesh, launches and travel, matched to your numbers.</dd></div>
+      <div><dt>Compatibility reading</dt><dd>Compare two charts for couples, business partners or family members.</dd></div>
+    </dl>
+  </div></section>
+
+  <section id="about" style="background:#fff"><div class="wrap two">
+    <div><h2>About Mohini Ahuja</h2></div>
+    <div>
+      <!-- TODO: replace with Mohini's real story, training and years of practice -->
+      <p>Mohini Ahuja is a numerology consultant based in {site.city}. She helps individuals, families and small business owners use numbers as a clear, practical lens on their choices.</p>
+      <p>Her sessions are unhurried and plain-spoken. You leave knowing what your numbers say, what they do not say, and what to do next.</p>
+    </div>
+  </div></section>
+
+  <section><div class="wrap"><h2>How a consultation works</h2>
+    <ol class="steps">
+      <li><h3>Book a slot</h3><p>Choose a service and a preferred date using the form below.</p></li>
+      <li><h3>Share your details</h3><p>Send your full name, date of birth and the questions on your mind.</p></li>
+      <li><h3>Meet and review</h3><p>Go through your numbers in person or online and leave with clear next steps.</p></li>
+    </ol>
+  </div></section>
+
+  <section id="faq" style="background:#fff"><div class="wrap"><h2>Frequently asked questions</h2>
+    {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </div></section>
+
+  <section id="book" class="dark"><div class="wrap">
+    <h2>Book an appointment</h2>
+    <p>Send your request and Mohini will confirm a time by email{site.whatsapp && ' or WhatsApp'}.</p>
+    <form class="form" id="bf">
+      <input type="hidden" name="access_key" value={site.web3formsKey} />
+      <input type="hidden" name="subject" value="New appointment request" />
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+      <div class="field"><label for="a1">Full name</label><input id="a1" name="name" required /></div>
+      <div class="field"><label for="a2">Phone or WhatsApp</label><input id="a2" name="phone" type="tel" required /></div>
+      <div class="field"><label for="a3">Email</label><input id="a3" name="email" type="email" required /></div>
+      <div class="field"><label for="a4">Service</label><select id="a4" name="service"><option>Life path and birth chart reading</option><option>Name numerology and correction</option><option>Business name numerology</option><option>Mobile or vehicle number review</option><option>Auspicious date selection</option><option>Compatibility reading</option></select></div>
+      <div class="field"><label for="a5">Preferred date</label><input id="a5" name="date" type="date" /></div>
+      <div class="field"><label for="a6">Mode</label><select id="a6" name="mode"><option>In person, {site.city}</option><option>Video call</option><option>Phone call</option></select></div>
+      <div class="field full"><label for="a7">Date of birth and your question</label><textarea id="a7" name="message" rows="4"></textarea></div>
+      <div class="field full"><button class="btn" type="submit">Send booking request</button>
+        {site.whatsapp && <a class="btn alt" href={`https://wa.me/${site.whatsapp}`}>Chat on WhatsApp</a>}</div>
+      <p id="status" role="status"></p>
+    </form>
+  </div></section>
+
+  <section><div class="wrap"><h2>Monthly numerology notes</h2>
+    <p>One short email a month with number-of-the-month guidance and auspicious dates. Unsubscribe anytime.</p>
+    {ml.formId
+      ? <div class="ml-embedded" data-form={ml.formId}></div>
+      : <p><em>Newsletter form appears here once the MailerLite form ID is added in src/config.ts.</em></p>}
+  </div></section>
+
+  {ml.accountId && <script is:inline set:html={`(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','${ml.accountId}');`} />}
+
+  <script is:inline>
+    var T={1:'Independent and driven. You lead best when you trust your own direction.',2:'Cooperative and perceptive. Your strength is partnership and patience.',3:'Expressive and creative. You gain energy from communicating.',4:'Practical and steady. You build things that last.',5:'Curious and adaptable. You thrive on change and variety.',6:'Caring and responsible. Home, family and service matter most.',7:'Analytical and reflective. You look for the deeper meaning.',8:'Ambitious and organised. You are drawn to business and results.',9:'Compassionate and wide-minded. You work for something bigger than yourself.',11:'Master number 11: intuitive and inspiring, with high sensitivity.',22:'Master number 22: a rare ability to turn big plans into reality.',33:'Master number 33: devoted teaching and care for others.'};
+    document.getElementById('dob').addEventListener('input',function(e){
+      var s=e.target.value.replace(/\D/g,'').split('').reduce(function(a,b){return a+ +b},0);
+      while(s>9&&s!==11&&s!==22&&s!==33){s=String(s).split('').reduce(function(a,b){return a+ +b},0)}
+      document.getElementById('n').textContent=s||'?';document.getElementById('m').textContent=T[s]||'Pick your birth date to see your number.';
+    });
+    document.getElementById('bf').addEventListener('submit',function(e){
+      e.preventDefault();var st=document.getElementById('status');st.textContent='Sending...';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))})
+      .then(function(r){return r.json()}).then(function(d){
+        if(d.success){st.textContent='Request sent. You will get a confirmation soon.';e.target.reset()}else{st.textContent='Could not send: '+d.message+'. Please email us directly.'}})
+      .catch(function(){st.textContent='Network error. Please try again or email us directly.'});
+    });
+  </script>
+</Base>

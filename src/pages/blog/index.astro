@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../config';
+const posts = Object.values(import.meta.glob('./*.md', { eager: true })) as any[];
+---
+<Base title="Numerology Articles | Mohini Ahuja, New Delhi" description="Plain-language numerology articles from Mohini Ahuja: life path numbers, name numerology and auspicious dates.">
+  <section class="wrap"><h1>Numerology articles</h1>
+    {posts.map((p) => <article><h2><a href={p.url}>{p.frontmatter.title}</a></h2><p>{p.frontmatter.description}</p></article>)}
+    <p><a href={url('rss.xml')}>RSS feed</a></p>
+  </section>
+</Base>
